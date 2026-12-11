@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, does the Chow polynomial $C_n(t)=H_{\\mathrm{NC}_{n+1}}(t)$ interlace $C_{n+1}(t)=H_{\\mathrm{NC}_{n+2}}(t)$?",
+      "id": "positive-sizes-and-successive-pair",
+      "lean_fragment": "  ∀ k : ℕ, ∃ alpha : Fin k → ℝ, ∃ beta : Fin (k + 1) → ℝ,\n    chow k = Finset.univ.prod (fun i : Fin k => Polynomial.X - Polynomial.C (alpha i)) ∧\n    chow (k + 1) =\n      Finset.univ.prod (fun i : Fin (k + 1) => Polynomial.X - Polynomial.C (beta i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[m]=\\{1,\\ldots,m\\}$, and let $\\mathrm{NC}_m$ be the lattice of noncrossing partitions of $[m]$. A Smirnov word is a word with no equal adjacent letters. For a word $w=(w_1,\\ldots,w_n)$, let $\\operatorname{des}(w)=|\\{i:1\\le i<n,\\ w_i>w_{i+1}\\}|$. Equation (1) gives\n$$\nC_n(t)=\\frac{1}{n+1}\\sum_{\\substack{w\\in[n+1]^n\\\\ w_i\\ne w_{i+1}\\ (1\\le i<n)}} t^{\\operatorname{des}(w)} .\n$$\nThe words with $n-1$ descents are precisely the strictly decreasing words. Each omits one letter of $[n+1]$, so $C_n$ is monic of degree $n-1$. In particular, $C_1(t)=1$ and $C_2(t)=1+t$.",
+      "id": "normalized-smirnov-descent-enumerator",
+      "lean_fragment": "  let chow : ℕ → Polynomial ℝ := fun k =>\n    let smirnovWords : Finset (Fin (k + 1) → Fin (k + 2)) :=\n      Finset.univ.filter (fun w =>\n        (Finset.univ.filter (fun i : Fin k => w i.castSucc = w i.succ)).card = 0)\n    Polynomial.C (((k + 2 : ℕ) : ℝ)⁻¹) *\n      smirnovWords.sum (fun w =>\n        Polynomial.X ^ (Finset.univ.filter (fun i : Fin k => w i.succ < w i.castSucc)).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More explicitly, can the real roots of $C_n$ and $C_{n+1}$, counted with multiplicity, be listed in nonincreasing order as $\\alpha_1,\\ldots,\\alpha_{n-1}$ and $\\beta_1,\\ldots,\\beta_n$ with",
+      "id": "complete-real-root-lists",
+      "lean_fragment": "  ∀ k : ℕ, ∃ alpha : Fin k → ℝ, ∃ beta : Fin (k + 1) → ℝ,\n    chow k = Finset.univ.prod (fun i : Fin k => Polynomial.X - Polynomial.C (alpha i)) ∧\n    chow (k + 1) =\n      Finset.univ.prod (fun i : Fin (k + 1) => Polynomial.X - Polynomial.C (beta i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "More explicitly, can the real roots of $C_n$ and $C_{n+1}$, counted with multiplicity, be listed in nonincreasing order as $\\alpha_1,\\ldots,\\alpha_{n-1}$ and $\\beta_1,\\ldots,\\beta_n$ with\n$$\n\\beta_{i+1}\\le \\alpha_i\\le\\beta_i\n\\qquad (1\\le i\\le n-1)?\n$$\nThe inequalities are weak. For $n=1$, the list of $\\alpha_i$ is empty and the inequalities are vacuous.",
+      "id": "weak-alternating-order",
+      "lean_fragment": "    ∀ i : Fin k, beta i.succ ≤ alpha i ∧ alpha i ≤ beta i.castSucc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The words with $n-1$ descents are precisely the strictly decreasing words. Each omits one letter of $[n+1]$, so $C_n$ is monic of degree $n-1$. In particular, $C_1(t)=1$ and $C_2(t)=1+t$.",
+      "id": "constant-and-linear-boundary",
+      "lean_fragment": "  let chow : ℕ → Polynomial ℝ := fun k =>\n    let smirnovWords : Finset (Fin (k + 1) → Fin (k + 2)) :=\n      Finset.univ.filter (fun w =>\n        (Finset.univ.filter (fun i : Fin k => w i.castSucc = w i.succ)).card = 0)\n    Polynomial.C (((k + 2 : ℕ) : ℝ)⁻¹) *\n      smirnovWords.sum (fun w =>\n        Polynomial.X ^ (Finset.univ.filter (fun i : Fin k => w i.succ < w i.castSucc)).card)\n  ∀ k : ℕ, ∃ alpha : Fin k → ℝ, ∃ beta : Fin (k + 1) → ℝ,\n    chow k = Finset.univ.prod (fun i : Fin k => Polynomial.X - Polynomial.C (alpha i)) ∧\n    chow (k + 1) =\n      Finset.univ.prod (fun i : Fin (k + 1) => Polynomial.X - Polynomial.C (beta i)) ∧\n    ∀ i : Fin k, beta i.succ ≤ alpha i ∧ alpha i ≤ beta i.castSucc",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f512e7e3bedbe4e24fabca44b0814b1befc94be2",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the Chow family by the normalized descent enumerator of words without equal neighbors and expresses consecutive interlacing by two complete real linear factorizations and weak inequalities between neighboring roots.",
+      "credit": "Per Alexandersson posed Problem 10.1, established individual real-rootedness, and derived the Smirnov word transfer. Joseph Chun, Natsuka Hayashida, Ethan Partida, and Zhixing Wang identified the Chow polynomial with the descent enumerator of parking functions without equal neighbors. Madeleine Leander supplied the interlacing preservation used in the individual real-rootedness argument.",
+      "motivation": "Each noncrossing partition lattice Chow polynomial is known to have only real zeros. The open question asks whether the roots of every consecutive pair also alternate in the weak order used by Alexandersson, with the larger polynomial supplying both endpoints.",
+      "statement": "For every integer $n\\ge 1$, does the Chow polynomial $C_n(t)=H_{\\mathrm{NC}_{n+1}}(t)$ interlace $C_{n+1}(t)=H_{\\mathrm{NC}_{n+2}}(t)$?\n\nMore explicitly, can the real roots of $C_n$ and $C_{n+1}$, counted with multiplicity, be listed in nonincreasing order as $\\alpha_1,\\ldots,\\alpha_{n-1}$ and $\\beta_1,\\ldots,\\beta_n$ with\n$$\n\\beta_{i+1}\\le \\alpha_i\\le\\beta_i\n\\qquad (1\\le i\\le n-1)?\n$$\nThe inequalities are weak. For $n=1$, the list of $\\alpha_i$ is empty and the inequalities are vacuous.",
+      "title": "Interlacing of consecutive noncrossing partition lattice Chow polynomials"
+    },
+    "zh": {
+      "contribution": "形式目标用无相邻相等字母的词的归一化下降枚举定义多项式族，以两个完整的实线性因子分解和相邻根之间的弱不等式表达交错。",
+      "credit": "Per Alexandersson 提出问题十点一，证明逐项实根性，并导出 Smirnov 词的转换公式。Joseph Chun、Natsuka Hayashida、Ethan Partida 和 Zhixing Wang 建立了 Chow 多项式与无相邻相等的停车函数下降枚举的对应。Madeleine Leander 提供了逐项实根性证明所使用的交错保持结果。",
+      "motivation": "每个非交叉分拆格的 Chow 多项式已有实根性结论。本题追问任意相邻规模的两个多项式是否满足允许等号的根交错次序，其中较大规模的多项式提供两端的根。",
+      "statement": "对每个整数 $n\\ge 1$，Chow 多项式 $C_n(t)=H_{\\mathrm{NC}_{n+1}}(t)$ 是否交错于 $C_{n+1}(t)=H_{\\mathrm{NC}_{n+2}}(t)$？\n\n具体而言，能否将 $C_n$ 和 $C_{n+1}$ 的实根按重数计入，并按非增序分别列为 $\\alpha_1,\\ldots,\\alpha_{n-1}$ 和 $\\beta_1,\\ldots,\\beta_n$，使得\n$$\n\\beta_{i+1}\\le \\alpha_i\\le\\beta_i\n\\qquad (1\\le i\\le n-1)?\n$$\n这里允许取等号。当 $n=1$ 时，$\\alpha_i$ 的列表为空，因而没有交错不等式。",
+      "title": "相邻非交叉分拆格的 Chow 多项式交错问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011353-97B0-ConsecutiveNoncrossingChowPolynomialsInterlace",
+  "review_scope": {
+    "boundary_cases": "At index zero the first polynomial is one and the next polynomial is one plus the indeterminate. The alpha product is empty, the beta product has one factor with root minus one, and the order condition has no index.",
+    "correspondence": {
+      "conclusion": "The two polynomials have complete real root lists with multiplicity. The larger polynomial supplies both outer roots in the nonincreasing weak alternating order of Section 4.",
+      "correspondence": "Add one to the Lean natural index to recover the paper length, and add one to each zero-based letter to recover the paper alphabet. The two finite products express the complete root lists and the final inequalities impose their order.",
+      "definitions": "Equation one and Theorem 3.4 identify each Chow polynomial with a normalized descent enumerator of Smirnov words. The alphabet is one larger than the length, adjacent ties are excluded, and an exponent counts the strict drops.",
+      "hypotheses": "The length ranges over the positive integers. The larger of the two polynomials has both word length and alphabet size increased by one. Monicity and the degree follow from the normalized word formula.",
+      "reviewer": "site-review-bby5KzicPF-WaViDLpsmOlzLwfbJxNFRE6YTk0Akt6Q",
+      "scope": "The proposition captures all of Alexandersson's Problem 10.1. Problem 10.2 asks for a diagonal recurrence and Problem 10.3 asks for a descent refinement of the peak and tie recurrence.",
+      "source_statement": "Problem 10.1 in Section 10 on page 17 asks whether the Chow polynomials of the noncrossing partition lattices on consecutive positive ground-set sizes starting at two interlace for every size parameter."
+    },
+    "dependencies": "The mathematical identification uses equation one, Theorem 3.4, and the cited parking-function interpretation. The frozen Lean text uses Mathlib for finite sets, ordered finite indices, real polynomials, and finite products.",
+    "domains": "The parameter is an arbitrary natural number in Lean, including zero. Words are finite functions between ordered finite sets. The polynomials and root variables have real coefficients and values, respectively.",
+    "nonvacuity": "Each Smirnov word set contains decreasing words, exactly one for each omitted letter at the top degree. The positive normalization gives leading coefficient one and forces the displayed degree and the required factor count.",
+    "preparer": "site-publication-f512e7e3bedbe4e24fabca44b0814b1befc94be2",
+    "reviewer": "site-review-bby5KzicPF-WaViDLpsmOlzLwfbJxNFRE6YTk0Akt6Q",
+    "source_sha256": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf",
+    "target_digest": "d82e03a0d4c1000c8fb17d45bd003c788994747fb77c80f312f3d3a96275c1a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Per Alexandersson"
+    ],
+    "locator": "Section 10, Problem 10.1, page 17 of arXiv:2609.05131v2.",
+    "path": "README.md",
+    "prior_credit": "Per Alexandersson posed the consecutive interlacing question and proved individual real-rootedness. Joseph Chun, Natsuka Hayashida, Ethan Partida, and Zhixing Wang established the tieless parking-function interpretation of the Chow polynomials. Alexandersson derived the equivalent Smirnov word formula.",
+    "revision": "f512e7e3bedbe4e24fabca44b0814b1befc94be2",
+    "sha256": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf"
+  },
+  "source_digest": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf",
+  "sources": {
+    "README.md": {
+      "sha256": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let chow : ℕ → Polynomial ℝ := fun k =>\n    let smirnovWords : Finset (Fin (k + 1) → Fin (k + 2)) :=\n      Finset.univ.filter (fun w =>\n        (Finset.univ.filter (fun i : Fin k => w i.castSucc = w i.succ)).card = 0)\n    Polynomial.C (((k + 2 : ℕ) : ℝ)⁻¹) *\n      smirnovWords.sum (fun w =>\n        Polynomial.X ^ (Finset.univ.filter (fun i : Fin k => w i.succ < w i.castSucc)).card)\n  ∀ k : ℕ, ∃ alpha : Fin k → ℝ, ∃ beta : Fin (k + 1) → ℝ,\n    chow k = Finset.univ.prod (fun i : Fin k => Polynomial.X - Polynomial.C (alpha i)) ∧\n    chow (k + 1) =\n      Finset.univ.prod (fun i : Fin (k + 1) => Polynomial.X - Polynomial.C (beta i)) ∧\n    ∀ i : Fin k, beta i.succ ≤ alpha i ∧ alpha i ≤ beta i.castSucc\n",
+    "state": "preparing",
+    "target_digest": "d82e03a0d4c1000c8fb17d45bd003c788994747fb77c80f312f3d3a96275c1a1"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero covers the paper's first instance. It compares the lattice on two elements with the lattice on three elements.",
+      "clause": "positive-sizes-and-successive-pair",
+      "conclusion": "The two factorization equalities refer to the successive polynomials in the order of the question, with smaller degree first.",
+      "definitions": "The local Chow family at the natural index is the paper family at length one greater. Its successor is the next lattice size.",
+      "dependencies": "The indexing agrees with the definition of the Chow family in Section 4.1 and the diagonal described before Problem 10.1.",
+      "hypotheses": "The ordered pair uses successive sizes. There is no independent upper bound or extra premise on the natural index.",
+      "nonvacuity": "Every positive length determines a concrete alphabet and word set. The degree grows with the length, giving substantive order conditions after the first instance.",
+      "quantifiers": "The paper ranges over positive integers. Adding one to each Lean natural index gives exactly one instance for every such integer.",
+      "scope_and_credit": "Per Alexandersson explicitly asks the universal consecutive question in Problem 10.1 on page 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the first instance there are two one-letter words and no adjacent pairs. Both weights are one and their normalized sum is one.",
+      "clause": "normalized-smirnov-descent-enumerator",
+      "conclusion": "The sum uses the monomial whose exponent is the descent count and multiplies it by the inverse of the alphabet size, giving the Chow polynomial.",
+      "definitions": "The position set has the paper's word length and the alphabet has one more element. Translation of both indices by one gives the paper's conventions.",
+      "dependencies": "Equation one follows from Alexandersson's Theorem 3.4 and the parking-function interpretation of Chun, Hayashida, Partida, and Wang.",
+      "hypotheses": "A zero count of equal adjacent letters enforces the Smirnov restriction. A comparison of the successor letter with the current letter counts a strict descent.",
+      "nonvacuity": "A strictly decreasing word is selected by its omitted letter and has the maximum exponent. Dividing the number of such words by the alphabet size makes the polynomial monic.",
+      "quantifiers": "For every natural index the word ranges over all functions from the finite position set to the finite alphabet. Every adjacent pair is checked.",
+      "scope_and_credit": "The normalized enumerator is Alexandersson's equivalent representation of this Chow family. The source asks about the roots of the resulting polynomials.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty first array contributes the unit polynomial. The second array is a singleton in the first instance.",
+      "clause": "complete-real-root-lists",
+      "conclusion": "Equality to the complete products exhausts all roots, including multiplicities, and expresses real-rootedness for both polynomials.",
+      "definitions": "Each real array yields a product of monic linear factors. A repeated entry contributes another occurrence of the same root.",
+      "dependencies": "This clause uses the normalized definition and the standard polynomial characterization of a monic real-rooted polynomial by a complete linear factorization.",
+      "hypotheses": "The normalized polynomials are monic by the decreasing-word count, matching the positive-leading-coefficient convention on page 5.",
+      "nonvacuity": "A strictly decreasing word can be formed by omitting any one letter, so the leading coefficients are one and the declared factor counts equal the degrees.",
+      "quantifiers": "For each size the target existentially chooses both finite real root arrays. Their lengths are the exact two source degrees.",
+      "scope_and_credit": "The two multisets in this clause are the real roots used by Alexandersson's interlacing convention in Section 4 on page 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the order condition is vacuous by the empty index type, as in the page 5 convention for degrees zero and one.",
+      "clause": "weak-alternating-order",
+      "conclusion": "The later beta is at most alpha and alpha is at most the earlier beta. Chaining adjacent triples gives the full alternating order with beta at both ends.",
+      "definitions": "The current beta index is the cast successor index and the right neighbor is the successor. Together the inequalities impose nonincreasing order on both lists.",
+      "dependencies": "The clause uses the root lists of the preceding equalities and the order on real numbers. The paper's fixed-alphabet vector theorem concerns a different family of comparisons.",
+      "hypotheses": "The root lists come from the complete factorizations and the longer list has exactly one more entry. The comparison uses weak inequalities.",
+      "nonvacuity": "At the next size there is one alpha entry to compare with two beta entries. Higher sizes impose the order condition at all further entries.",
+      "quantifiers": "The inequalities range over every entry of the shorter root list, so every alpha entry has both adjacent beta bounds.",
+      "scope_and_credit": "This is the orientation prescribed on page 5 and applied to consecutive Chow polynomials by the Section 10 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no alpha entries at the first index, while the singleton beta list still has to factor the next polynomial.",
+      "clause": "constant-and-linear-boundary",
+      "conclusion": "The first Chow polynomial is one and the second is one plus the indeterminate. The empty first product and a single factor at minus one match these values.",
+      "definitions": "The first Smirnov sum has two terms of weight one. The second has six terms, grouped into three ascents and three descents.",
+      "dependencies": "Both values come directly from the normalization in equation one and agree with the first two rows of Table 1.",
+      "hypotheses": "The Smirnov constraint is vacuous for one-letter words. For two-letter words it permits precisely the ordered pairs of distinct letters.",
+      "nonvacuity": "The two explicit starting polynomials have their predicted degrees, and each of the two factorization equalities still has mathematical content.",
+      "quantifiers": "The natural size index includes zero, so the quantified proposition includes the comparison at the paper's first length.",
+      "scope_and_credit": "The boundary is part of Alexandersson's universal Problem 10.1 and agrees with the degree-zero convention in Section 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7635dab4210d11d2677e3053a9af8c0406bbded5542458cac5564ca087b36059",
+  "repository": "lean4human/L4H-20261211-011353-97B0-ConsecutiveNoncrossingChowPolynomialsInterlace",
+  "reviewer_operation": "site-review-bby5KzicPF-WaViDLpsmOlzLwfbJxNFRE6YTk0Akt6Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full yes-or-no question is Per Alexandersson's Problem 10.1 on page 17 of arXiv:2609.05131v2. The audit tracks both consecutive lattice sizes, every positive length, the exact Smirnov descent formula, the degrees and complete real root multisets, and the weak alternating order through the first instance. The natural index plus one covers the original domain bijectively and the finite products and inequalities preserve the paper's direction and multiplicities. Theorem 1.1 establishes individual real-rootedness. Problem 10.2 and Problem 10.3 have their own express statements and proof obligations.",
+  "source_digest": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf",
+  "target_id": "proposition"
+}
