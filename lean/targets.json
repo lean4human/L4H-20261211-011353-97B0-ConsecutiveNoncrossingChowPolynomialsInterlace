@@ -24,6 +24,30 @@
           "value": "本题询问整个非交叉分拆格序列中，相邻规模的 Chow 多项式的根是否交替排列，从而加强已知的逐项实根性。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the first polynomial is one and the next polynomial is one plus the indeterminate. The alpha product is empty, the beta product has one factor with root minus one, and the order condition has no index.",
+        "correspondence": {
+          "conclusion": "The two polynomials have complete real root lists with multiplicity. The larger polynomial supplies both outer roots in the nonincreasing weak alternating order of Section 4.",
+          "correspondence": "Add one to the Lean natural index to recover the paper length, and add one to each zero-based letter to recover the paper alphabet. The two finite products express the complete root lists and the final inequalities impose their order.",
+          "definitions": "Equation one and Theorem 3.4 identify each Chow polynomial with a normalized descent enumerator of Smirnov words. The alphabet is one larger than the length, adjacent ties are excluded, and an exponent counts the strict drops.",
+          "hypotheses": "The length ranges over the positive integers. The larger of the two polynomials has both word length and alphabet size increased by one. Monicity and the degree follow from the normalized word formula.",
+          "reviewer": "site-review-bby5KzicPF-WaViDLpsmOlzLwfbJxNFRE6YTk0Akt6Q",
+          "scope": "The proposition captures all of Alexandersson's Problem 10.1. Problem 10.2 asks for a diagonal recurrence and Problem 10.3 asks for a descent refinement of the peak and tie recurrence.",
+          "source_statement": "Problem 10.1 in Section 10 on page 17 asks whether the Chow polynomials of the noncrossing partition lattices on consecutive positive ground-set sizes starting at two interlace for every size parameter."
+        },
+        "dependencies": "The mathematical identification uses equation one, Theorem 3.4, and the cited parking-function interpretation. The frozen Lean text uses Mathlib for finite sets, ordered finite indices, real polynomials, and finite products.",
+        "domains": "The parameter is an arbitrary natural number in Lean, including zero. Words are finite functions between ordered finite sets. The polynomials and root variables have real coefficients and values, respectively.",
+        "evidence": {
+          "audit_sha256": "f4cf83aa919aaa5244b3852e9cad6e8634e9d782b2bb283cbc93ba2cee82b9a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7635dab4210d11d2677e3053a9af8c0406bbded5542458cac5564ca087b36059"
+        },
+        "nonvacuity": "Each Smirnov word set contains decreasing words, exactly one for each omitted letter at the top degree. The positive normalization gives leading coefficient one and forces the displayed degree and the required factor count.",
+        "preparer": "site-publication-f512e7e3bedbe4e24fabca44b0814b1befc94be2",
+        "reviewer": "site-review-bby5KzicPF-WaViDLpsmOlzLwfbJxNFRE6YTk0Akt6Q",
+        "source_sha256": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf",
+        "target_digest": "d82e03a0d4c1000c8fb17d45bd003c788994747fb77c80f312f3d3a96275c1a1"
+      },
       "source": {
         "authors": [
           "Per Alexandersson"
@@ -34,7 +58,7 @@
         "revision": "f512e7e3bedbe4e24fabca44b0814b1befc94be2",
         "sha256": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d82e03a0d4c1000c8fb17d45bd003c788994747fb77c80f312f3d3a96275c1a1"
     }
   }
