@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011353-97B0-ConsecutiveNoncrossingChowPolynomialsInterlace",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, does the Chow polynomial $C_n(t)=H_{\\mathrm{NC}_{n+1}}(t)$ interlace $C_{n+1}(t)=H_{\\mathrm{NC}_{n+2}}(t)$?\n\nMore explicitly, can the real roots of $C_n$ and $C_{n+1}$, counted with multiplicity, be listed in nonincreasing order as $\\alpha_1,\\ldots,\\alpha_{n-1}$ and $\\beta_1,\\ldots,\\beta_n$ with\n$$\n\\beta_{i+1}\\le \\alpha_i\\le\\beta_i\n\\qquad (1\\le i\\le n-1)?\n$$\nThe inequalities are weak. For $n=1$, the list of $\\alpha_i$ is empty and the inequalities are vacuous.",
+          "title": "Interlacing of consecutive noncrossing partition lattice Chow polynomials",
+          "value": "The question asks whether the roots alternate between consecutive lattice sizes throughout the family, strengthening the known individual real-rootedness."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，Chow 多项式 $C_n(t)=H_{\\mathrm{NC}_{n+1}}(t)$ 是否交错于 $C_{n+1}(t)=H_{\\mathrm{NC}_{n+2}}(t)$？\n\n具体而言，能否将 $C_n$ 和 $C_{n+1}$ 的实根按重数计入，并按非增序分别列为 $\\alpha_1,\\ldots,\\alpha_{n-1}$ 和 $\\beta_1,\\ldots,\\beta_n$，使得\n$$\n\\beta_{i+1}\\le \\alpha_i\\le\\beta_i\n\\qquad (1\\le i\\le n-1)?\n$$\n这里允许取等号。当 $n=1$ 时，$\\alpha_i$ 的列表为空，因而没有交错不等式。",
+          "title": "相邻非交叉分拆格的 Chow 多项式交错问题",
+          "value": "本题询问整个非交叉分拆格序列中，相邻规模的 Chow 多项式的根是否交替排列，从而加强已知的逐项实根性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Per Alexandersson"
+        ],
+        "locator": "Section 10, Problem 10.1, page 17 of arXiv:2609.05131v2.",
+        "path": "README.md",
+        "prior_credit": "Per Alexandersson posed the consecutive interlacing question and proved individual real-rootedness. Joseph Chun, Natsuka Hayashida, Ethan Partida, and Zhixing Wang established the tieless parking-function interpretation of the Chow polynomials. Alexandersson derived the equivalent Smirnov word formula.",
+        "revision": "f512e7e3bedbe4e24fabca44b0814b1befc94be2",
+        "sha256": "479a9c7503d25d9989eec18b69074a88c926205d465e06568b1a063f4072deaf"
+      },
+      "state": "preparing",
+      "target_digest": "d82e03a0d4c1000c8fb17d45bd003c788994747fb77c80f312f3d3a96275c1a1"
+    }
+  }
 }
